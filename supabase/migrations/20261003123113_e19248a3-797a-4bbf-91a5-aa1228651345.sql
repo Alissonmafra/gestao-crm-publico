@@ -1,0 +1,1 @@
+ALTER TABLE public.agency_clients ADD COLUMN IF NOT EXISTS curva_abc text CHECK (curva_abc IN ('A','B','C')), ADD COLUMN IF NOT EXISTS sprint text CHECK (sprint IN ('A','B','C'));

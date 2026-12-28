@@ -1,0 +1,1 @@
+DELETE FROM public.client_action_plan_sections WHERE id = '2033fa73-30d5-463a-b08b-9ee7396af73f';

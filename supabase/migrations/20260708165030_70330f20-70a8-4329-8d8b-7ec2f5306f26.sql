@@ -1,0 +1,1 @@
+GRANT EXECUTE ON FUNCTION public.generate_series_occurrences(uuid, integer) TO authenticated;

@@ -1,0 +1,1 @@
+ALTER TABLE public.leads ADD COLUMN closed_at timestamp with time zone;

@@ -1,0 +1,219 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Design System — Modern SaaS look (Linear/Notion-inspired). HSL only. */
+
+@layer base {
+  :root {
+    /* Surface — neutral grays (Sua Agência brand gray) */
+    --background: 240 5% 98%;
+    --foreground: 240 2% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 240 2% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 2% 15%;
+
+    /* Brand orange — Sua Agência */
+    --primary: 25 91% 58%;
+    --primary-foreground: 0 0% 100%;
+    --primary-light: 25 91% 68%;
+    --primary-dark: 25 91% 48%;
+
+    /* Action accent — same brand orange */
+    --cta: 25 91% 58%;
+    --cta-foreground: 0 0% 100%;
+    --cta-hover: 25 91% 50%;
+
+    --secondary: 240 5% 96%;
+    --secondary-foreground: 240 2% 20%;
+
+    --muted: 240 5% 96%;
+    --muted-foreground: 240 2% 46%;
+
+    --accent: 25 91% 95%;
+    --accent-foreground: 25 91% 35%;
+
+    --success: 142 71% 42%;
+    --success-foreground: 0 0% 100%;
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 100%;
+
+    --destructive: 0 72% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 240 5% 91%;
+    --input: 240 5% 91%;
+    --ring: 25 91% 58%;
+
+    --radius: 0.625rem;
+
+    /* Sidebar */
+    --sidebar: 240 5% 99%;
+    --sidebar-foreground: 240 2% 20%;
+    --sidebar-border: 240 5% 91%;
+    --sidebar-accent: 25 91% 95%;
+    --sidebar-accent-foreground: 25 91% 35%;
+    --sidebar-primary: 25 91% 58%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-ring: 25 91% 58%;
+
+    /* Shadows — subtle */
+    --shadow-xs: 0 1px 2px 0 hsl(240 2% 15% / 0.04);
+    --shadow-sm: 0 1px 2px 0 hsl(240 2% 15% / 0.05), 0 1px 1px 0 hsl(240 2% 15% / 0.03);
+    --shadow-md: 0 4px 12px -2px hsl(240 2% 15% / 0.06), 0 2px 4px -2px hsl(240 2% 15% / 0.04);
+    --shadow-lg: 0 12px 32px -8px hsl(240 2% 15% / 0.10), 0 4px 8px -4px hsl(240 2% 15% / 0.06);
+
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(25 91% 58%), hsl(25 91% 48%));
+    --gradient-subtle: linear-gradient(180deg, hsl(240 5% 99%), hsl(240 5% 97%));
+
+    --transition-base: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .dark {
+    --background: 240 4% 8%;
+    --foreground: 240 3% 96%;
+
+    --card: 240 3% 11%;
+    --card-foreground: 240 3% 96%;
+
+    --popover: 240 3% 11%;
+    --popover-foreground: 240 3% 96%;
+
+    --primary: 25 91% 62%;
+    --primary-foreground: 0 0% 100%;
+    --primary-light: 25 91% 72%;
+    --primary-dark: 25 91% 52%;
+
+    --cta: 25 91% 62%;
+    --cta-foreground: 0 0% 100%;
+    --cta-hover: 25 91% 55%;
+
+    --secondary: 240 3% 15%;
+    --secondary-foreground: 240 3% 96%;
+
+    --muted: 240 3% 15%;
+    --muted-foreground: 240 2% 65%;
+
+    --accent: 25 60% 20%;
+    --accent-foreground: 25 91% 80%;
+
+    --success: 142 65% 48%;
+    --warning: 38 92% 55%;
+
+    --destructive: 0 70% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 240 3% 19%;
+    --input: 240 3% 19%;
+    --ring: 25 91% 62%;
+
+    --sidebar: 240 4% 9%;
+    --sidebar-foreground: 240 3% 90%;
+    --sidebar-border: 240 3% 17%;
+    --sidebar-accent: 25 60% 20%;
+    --sidebar-accent-foreground: 25 91% 85%;
+    --sidebar-primary: 25 91% 62%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-ring: 25 91% 62%;
+  }
+}
+
+/* Esconder labels em inglês dos dropdowns do react-day-picker */
+.rdp-dropdown_month > span,
+.rdp-dropdown_year > span {
+  display: none;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11', 'ss01';
+    text-rendering: optimizeLegibility;
+  }
+
+  h1, h2, h3, h4 {
+    letter-spacing: -0.015em;
+  }
+
+  h1 { letter-spacing: -0.025em; }
+
+  /* Scrollbar moderno */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--border));
+    border-radius: 999px;
+    border: 2px solid hsl(var(--background));
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--muted-foreground) / 0.4);
+  }
+}
+
+@layer utilities {
+  /* Glass / sticky header backdrop */
+  .glass {
+    background-color: hsl(var(--background) / 0.75);
+    backdrop-filter: saturate(180%) blur(12px);
+    -webkit-backdrop-filter: saturate(180%) blur(12px);
+  }
+
+  /* Card hover */
+  .card-hover {
+    transition: var(--transition-base);
+  }
+  .card-hover:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-1px);
+  }
+
+  /* Safe areas (iOS) */
+  .pb-safe {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .pt-safe {
+    padding-top: env(safe-area-inset-top);
+  }
+
+  /* Hide scrollbar (used in horizontal chip scrollers) */
+  .scrollbar-none::-webkit-scrollbar { display: none; }
+  .scrollbar-none { scrollbar-width: none; }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .shadow-xs { box-shadow: var(--shadow-xs); }
+
+  /* Animations */
+  @keyframes fade-in {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes scale-in {
+    from { opacity: 0; transform: scale(0.96); }
+    to { opacity: 1; transform: scale(1); }
+  }
+  .animate-fade-in { animation: fade-in 0.25s ease-out both; }
+  .animate-scale-in { animation: scale-in 0.18s ease-out both; }
+}

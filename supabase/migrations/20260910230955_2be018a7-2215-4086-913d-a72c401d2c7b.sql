@@ -1,0 +1,1 @@
+ALTER TABLE public.video_edit_logs ADD COLUMN IF NOT EXISTS retrabalho boolean NOT NULL DEFAULT false;

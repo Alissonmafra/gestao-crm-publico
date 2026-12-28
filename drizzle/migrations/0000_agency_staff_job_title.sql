@@ -1,0 +1,1 @@
+ALTER TABLE public.agency_staff ADD COLUMN IF NOT EXISTS job_title text;

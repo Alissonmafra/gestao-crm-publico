@@ -1,0 +1,99 @@
+project_id = "seuprojetoref"
+
+[api]
+  enabled = true
+  max_rows = 1000
+  port = 54321
+  schemas = ["public"]
+
+[db]
+  port = 54322
+
+[functions]
+  [functions.add-agency-staff]
+    verify_jwt = true
+  [functions.add-team-member]
+    verify_jwt = true
+  [functions.appointment-reminders]
+    verify_jwt = false
+  [functions.auth-email-hook]
+    verify_jwt = false
+  [functions.google-calendar]
+    verify_jwt = true
+  [functions.google-calendar-auth]
+    verify_jwt = false
+  [functions.lead-followup-scheduler]
+    verify_jwt = false
+  [functions.lead-followup-email-worker]
+    verify_jwt = false
+  [functions.whatsapp-queue-worker]
+    verify_jwt = false
+  [functions.lead-followup-ai-reply]
+    verify_jwt = false
+  [functions.ad-conversion-worker]
+    verify_jwt = false
+  [functions.ad-conversion-test]
+    verify_jwt = true
+  [functions.notify-post-change]
+    verify_jwt = false
+  [functions.process-email-queue]
+    verify_jwt = true
+  [functions.whatsapp-bulk-send]
+    verify_jwt = true
+  [functions.whatsapp-media-viewer]
+    verify_jwt = false
+  [functions.whatsapp-webhook]
+    verify_jwt = false
+  [functions.whatsapp-crm-agent]
+    verify_jwt = false
+  [functions.wa-redirect]
+    verify_jwt = false
+  [functions.lead-capture-webhook]
+    verify_jwt = false
+  [functions.whatsapp-list-groups]
+    verify_jwt = true
+  [functions.client-relationship-summarizer]
+    verify_jwt = false
+  [functions.client-relationship-doc-writer]
+    verify_jwt = false
+  [functions.whatsapp-campaign-dispatcher]
+    verify_jwt = false
+  [functions.chat-digest-email]
+    verify_jwt = false
+  [functions.chat-wa-notify]
+    verify_jwt = false
+
+[functions.action-plan-public]
+  verify_jwt = false
+
+[functions.commercial-proposal-public]
+  verify_jwt = false
+
+# Reuniões comerciais: o pg_cron chama com a service role key; os pedidos da
+# tela levam o JWT do usuário e são conferidos no código.
+[functions.commercial-meetings]
+  verify_jwt = false
+
+# Calendário das Reuniões de Resultados (CS): a tela manda o JWT do usuário e
+# a função confere is_agency_member antes de criar/cancelar o evento no Google.
+[functions.cs-results-meeting-calendar]
+  verify_jwt = false
+
+# Funil comercial: a tela manda o JWT do usuário e a função confere
+# (can_access_commercial) antes de ler a Central de Ads.
+[functions.commercial-funnel]
+  verify_jwt = false
+
+# Fechamentos: o link público de cadastro (sem login, confere o token no código)
+# e as ações da tela (JWT do usuário conferido no código: can_access_commercial
+# e is_commercial_manager).
+[functions.commercial-closing-public]
+  verify_jwt = false
+
+[functions.commercial-closing]
+  verify_jwt = false
+
+# Briefing: o link público (sem login, confere o token no código) — mesmo
+# espírito do cadastro, mas usando client_form_links em vez do token do Fechamento.
+[functions.client-briefing-public]
+  verify_jwt = false

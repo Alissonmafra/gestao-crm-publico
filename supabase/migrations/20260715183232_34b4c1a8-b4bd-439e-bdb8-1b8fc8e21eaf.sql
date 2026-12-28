@@ -1,0 +1,2 @@
+ALTER TABLE public.lead_followup_enrollment_steps REPLICA IDENTITY FULL;
+ALTER PUBLICATION supabase_realtime ADD TABLE public.lead_followup_enrollment_steps;

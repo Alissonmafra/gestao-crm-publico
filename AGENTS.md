@@ -1,0 +1,3 @@
+- Plano de Ação: tabelas client_action_plan_* com account_id copiado do plano por trigger; RLS via ap_can_edit/ap_can_view; link público só pela edge function action-plan-public (token), nunca direto do navegador. Por quê: isolar cada cliente e não expor dados internos.
+- Carregamento de páginas: recarregar automaticamente só em falhas específicas de arquivos de uma publicação antiga, com uma tentativa identificada na URL. Por quê: evitar ciclos de recarga e não confundir falhas comuns de rede com versão desatualizada.
+- Datas de tarefas: validar e formatar exclusivamente pelos helpers de `src/lib/taskDate.ts`. Por quê: um prazo inválido nunca deve derrubar a Gestão de Tarefas.

@@ -1,0 +1,1 @@
+ALTER TABLE public.commercial_activities ALTER COLUMN account_id DROP NOT NULL;

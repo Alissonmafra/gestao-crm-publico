@@ -1,0 +1,1 @@
+ALTER TABLE public.agency_task_checklist ALTER COLUMN order_index TYPE bigint;

@@ -1,0 +1,1 @@
+DROP TRIGGER IF EXISTS after_agency_task_insert ON public.agency_tasks;

@@ -1,0 +1,3 @@
+REVOKE EXECUTE ON FUNCTION public.ap_set_account_from_plan(), public.ap_set_account_from_item(), public.ap_actor_name(), public.ap_item_before(), public.ap_item_log(), public.ap_task_to_item(), public.ap_comment_log(), public.ap_attachment_log(), public.ap_checklist_autocomplete() FROM PUBLIC, anon, authenticated;
+REVOKE EXECUTE ON FUNCTION public.ap_can_edit(uuid), public.ap_can_view(uuid) FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.ap_can_edit(uuid), public.ap_can_view(uuid) TO authenticated, service_role;

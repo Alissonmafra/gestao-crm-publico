@@ -1,0 +1,1 @@
+ALTER TABLE lead_interactions ADD COLUMN is_follow_up boolean NOT NULL DEFAULT false;

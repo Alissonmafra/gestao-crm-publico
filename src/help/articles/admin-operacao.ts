@@ -1,0 +1,207 @@
+import type { HelpArticle } from '../types'
+
+export const articles: HelpArticle[] = [
+  {
+    slug: 'equipe-agencia',
+    route: '/admin/equipe',
+    title: 'Equipe da Agência',
+    module: 'Equipe e Tarefas',
+    summary: 'Cadastro dos funcionários da agência: papel, permissões por cliente, acesso ao chat e à gestão de tarefas.',
+    whenToUse: [
+      'Pra contratar alguém novo e dar acesso ao sistema.',
+      'Pra trocar a senha de um funcionário ou desativar o acesso de quem saiu.',
+      'Pra controlar quais clientes cada colaborador enxerga e o que ele pode fazer na Gestão de Tarefas.',
+    ],
+    steps: [
+      { title: 'Clique em "Novo Funcionário"', text: 'Preenche nome, e-mail, senha inicial, papel e já define quais clientes ele acessa.', mark: { role: 'button', name: 'Novo Funcionário' } },
+      { title: 'Escolha o papel', text: '"Dono" e "Administrador" veem tudo; "Colaborador" só vê os clientes liberados e as telas básicas.' },
+      { title: 'Abra "Permissões"', text: 'Ajusta depois quais clientes um funcionário já cadastrado acessa e o que ele pode fazer em cada um (dashboard, leads, kanban, WhatsApp etc.).', mark: { role: 'button', name: 'Permissões' } },
+      { title: 'Edite o funcionário', text: 'Muda nome, cargo, papel, acesso ao Chat da Equipe e as três permissões de tarefa: criar, editar e excluir cards.', mark: { css: 'button[title]:has(svg.lucide-pencil)', nth: 0 } },
+      { title: 'Altere a senha', text: 'O ícone de chave abre a troca de senha do funcionário, sem precisar que ele peça recuperação por e-mail.', mark: { role: 'button', name: 'Alterar Senha' } },
+    ],
+    glossary: [
+      { term: 'Dono / Administrador', meaning: 'Enxergam todos os clientes e todas as telas administrativas, independente de permissão marcada.' },
+      { term: 'Colaborador', meaning: 'Só acessa os clientes e as telas liberadas explicitamente nas Permissões.' },
+      { term: 'Pode criar / editar / excluir cards', meaning: 'Controla o que o funcionário pode fazer na Gestão de Tarefas (/admin/tarefas), independente do papel dele.' },
+    ],
+    tips: [
+      'Cadastre o WhatsApp do funcionário pra ele receber avisos automáticos de tarefas por lá.',
+      'Desativar (em vez de excluir) preserva o histórico de ações do funcionário no sistema.',
+    ],
+    problems: [
+      { question: 'Dei a permissão mas o funcionário ainda não enxerga o cliente.', answer: 'Peça pra ele sair e entrar de novo (ou recarregar a página) — permissões só atualizam numa nova sessão.' },
+    ],
+    related: ['gestao-tarefas', 'chat-equipe'],
+    dataSource: 'Tabela agency_staff + staff_client_permissions.',
+    access: 'Equipe da agência',
+    keywords: ['funcionário', 'permissão', 'senha', 'papel', 'colaborador'],
+  },
+  {
+    slug: 'chat-equipe',
+    route: '/admin/chat',
+    title: 'Chat da Equipe',
+    module: 'Equipe e Tarefas',
+    summary: 'Chat interno entre os funcionários da agência, em canais ou conversas diretas.',
+    whenToUse: [
+      'Pra conversar com outros funcionários sem sair do sistema.',
+      'Pra criar um canal de um assunto ou time específico (ex.: Social Media).',
+    ],
+    steps: [
+      { title: 'Busque uma conversa', text: 'Filtra a lista de canais e conversas diretas à esquerda.', mark: { placeholder: 'Buscar conversa' } },
+      { title: 'Crie um canal', text: 'Dá um nome e escolhe quais funcionários participam.', mark: { role: 'button', name: 'Canal' } },
+      { title: 'Envie uma mensagem', text: 'Digite no campo de texto na parte de baixo e aperte enviar. Dá pra anexar arquivo.', mark: { placeholder: 'Escreva uma mensagem...' } },
+    ],
+    tips: [
+      'Só aparece pra quem tem "Acesso ao Chat da Equipe" marcado em Equipe da Agência.',
+    ],
+    problems: [
+      { question: 'Não consigo nem abrir a tela.', answer: 'Peça pra um administrador liberar o acesso ao chat no seu cadastro, em Equipe da Agência.' },
+    ],
+    related: ['equipe-agencia'],
+    dataSource: 'Mensagens e canais internos da equipe, em tempo real.',
+    access: 'Equipe da agência',
+    keywords: ['mensagem', 'canal', 'conversa interna'],
+  },
+  {
+    slug: 'calendario-geral',
+    route: '/admin/calendario',
+    title: 'Calendário Geral de Conteúdo',
+    module: 'Equipe e Tarefas',
+    summary: 'Visão consolidada do calendário de postagens de todos os clientes, pra ver quem está com a programação em dia.',
+    whenToUse: [
+      'Pra conferir de uma vez se todo cliente tem conteúdo programado nos próximos dias.',
+      'Pra achar rápido qual cliente está sem posts aprovados ou atrasado.',
+    ],
+    steps: [
+      { title: 'Troque entre Semana e Mês', text: 'A visão de semana lista cliente por cliente; a de mês mostra o calendário cheio.', mark: { role: 'button', name: 'Semana por cliente' } },
+      { title: 'Filtre por cliente', text: 'Restringe a visão a um cliente específico.', mark: { placeholder: 'Filtrar por cliente' } },
+      { title: 'Navegue entre períodos', text: 'As setas trocam de semana/mês; "Hoje" volta pro período atual.' },
+      { title: 'Confira a legenda de cores', text: 'Cada post tem um status (aguardando aprovação, aprovado, publicado etc.) indicado por cor e badge.' },
+    ],
+    tips: [
+      'Esta tela é só leitura/visão geral — pra editar um post específico, abra o Calendário do cliente dentro do painel dele.',
+    ],
+    related: ['agendamentos-video-maker'],
+    dataSource: 'Tabela social_posts de todos os clientes ativos.',
+    access: 'Equipe da agência',
+    keywords: ['calendário', 'conteúdo', 'posts', 'todos os clientes'],
+  },
+  {
+    slug: 'agendamentos-video-maker',
+    route: '/admin/agendamentos-video-maker',
+    title: 'Agendamentos Vídeo Maker',
+    module: 'Equipe e Tarefas',
+    summary: 'Agenda de captações (temas, scripts, vídeos gravados) e registro de edições concluídas, cliente por cliente.',
+    whenToUse: [
+      'Pra agendar uma captação de vídeo pra um cliente.',
+      'Pra registrar quantos vídeos foram editados e saber quem está com edição pendente.',
+      'Pra ver quantas captações cada cliente teve no mês, não só na semana.',
+    ],
+    steps: [
+      { title: 'Escolha a aba', text: '"Captações" é a agenda de gravação; "Edições" é o registro do que já foi editado.', mark: { role: 'tab', name: 'Captações' } },
+      { title: 'Troque entre Semana e Mês', text: 'Na semana, cada linha é um cliente e cada coluna um dia. No mês, aparece um calendário cheio.', mark: { role: 'button', name: 'Semana por cliente' } },
+      { title: 'Veja o resumo do mês', text: 'No modo Mês da aba Captações, um card no topo soma quantas captações e vídeos cada cliente teve no mês inteiro — os sem nenhuma ficam escondidos atrás de um botão.' },
+      { title: 'Crie um agendamento', text: 'Clique num dia vazio da tabela ou no botão no topo.', mark: { role: 'button', name: 'Novo Agendamento' } },
+      { title: 'Registre uma edição', text: 'Na aba Edições, o mesmo botão vira "Novo Registro" e lança quantos vídeos foram editados (ou marcados como retrabalho).' },
+    ],
+    shots: [
+      {
+        id: 'edicoes',
+        caption: 'Aba Edições: badges de "Edit. semana" e "Edit. mês" por cliente, planejado x editado x pendente.',
+        actions: [{ click: { role: 'tab', name: 'Edições' } }, { wait: 400 }],
+      },
+      {
+        id: 'mes',
+        caption: 'Modo Mês da aba Captações, com o resumo por cliente no topo.',
+        actions: [{ click: { role: 'tab', name: 'Captações' } }, { click: { role: 'button', name: 'Mês' } }, { wait: 400 }],
+      },
+    ],
+    glossary: [
+      { term: 'Planejado', meaning: 'Quantos vídeos o contrato do cliente prevê editar no período.' },
+      { term: 'Editado / Retrabalho', meaning: 'Vídeos concluídos normalmente x vídeos que precisaram ser refeitos (não contam como entrega nova).' },
+      { term: 'Pendente', meaning: 'Diferença entre o planejado e o já editado — o que ainda falta entregar.' },
+    ],
+    tips: [
+      'O resumo mensal de captações ajuda a enxergar quem está sendo atendido de verdade no mês, não só na semana corrente.',
+    ],
+    related: ['calendario-geral', 'gestao-tarefas'],
+    dataSource: 'Tabelas video_shoots (captações) e video_edits (edições), por cliente.',
+    access: 'Equipe da agência',
+    keywords: ['captação', 'edição', 'vídeo maker', 'gravação', 'retrabalho'],
+  },
+  {
+    slug: 'gestao-tarefas',
+    route: '/admin/tarefas',
+    title: 'Gestão de Tarefas',
+    module: 'Equipe e Tarefas',
+    summary: 'Kanban, lista, calendário e dashboard das tarefas internas da agência, com filtros por status, área, responsável e cliente.',
+    whenToUse: [
+      'Pra organizar o que cada funcionário precisa fazer.',
+      'Pra aplicar um modelo de processo pronto (ex.: onboarding de cliente novo).',
+      'Pra ver o panorama de tarefas atrasadas, pendentes e concluídas.',
+    ],
+    steps: [
+      { title: 'Escolha a visão', text: 'Dashboard mostra números gerais; Kanban é o quadro arrastável; Lista é tabela; Calendário mostra por data de vencimento.', mark: { role: 'tab', name: 'Kanban' } },
+      { title: 'Crie uma tarefa', text: 'Abre o formulário com título, responsável, cliente, prioridade e prazo.', mark: { role: 'button', name: 'Nova tarefa' } },
+      { title: 'Aplique um modelo de processo', text: 'Cria de uma vez várias tarefas já prontas de um modelo (ex.: checklist de onboarding) pra um cliente.', mark: { role: 'button', name: 'Aplicar modelo' } },
+      { title: 'Filtre', text: 'Busca por texto, período, status, área, prioridade, responsável e cliente, tudo combinável.', mark: { placeholder: 'Buscar tarefa...' } },
+    ],
+    tips: [
+      'Os botões "Nova tarefa" e "Aplicar modelo" só aparecem pra quem tem a permissão "Pode criar cards" liberada em Equipe da Agência.',
+      'Cancelar um cliente em Clientes da Agência fecha automaticamente os cartões em aberto dele aqui.',
+    ],
+    problems: [
+      { question: 'Não consigo arrastar nem editar um cartão.', answer: 'Suas permissões de "editar cards" podem estar desligadas — peça pra um administrador conferir em Equipe da Agência.' },
+    ],
+    related: ['modelos-processo', 'equipe-agencia'],
+    dataSource: 'Tabela agency_tasks + agency_task_templates (modelos aplicados).',
+    access: 'Equipe da agência',
+    keywords: ['tarefa', 'kanban', 'modelo de processo', 'onboarding', 'prazo'],
+  },
+  {
+    slug: 'modelos-processo',
+    route: '/admin/tarefas/modelos',
+    title: 'Modelos de Processo',
+    module: 'Equipe e Tarefas',
+    summary: 'Checklists reaplicáveis de tarefas (ex.: onboarding, processo mensal) que viram vários cartões de uma vez na Gestão de Tarefas.',
+    whenToUse: [
+      'Pra montar um processo padrão que se repete pra todo cliente novo ou toda rotina mensal.',
+      'Pra editar os itens de um modelo já existente.',
+    ],
+    steps: [
+      { title: 'Crie um modelo novo', text: 'Dá um nome ao processo.', mark: { role: 'button', name: 'Novo modelo' } },
+      { title: 'Adicione os itens', text: 'Cada item vira uma tarefa quando o modelo é aplicado — pode ter título, descrição, dia do mês sugerido e link de referência.', mark: { placeholder: 'Adicionar item...' } },
+    ],
+    tips: [
+      'Um modelo bem feito aqui economiza tempo todo mês — monte uma vez e aplique quantas vezes precisar em Gestão de Tarefas.',
+    ],
+    related: ['gestao-tarefas'],
+    dataSource: 'Tabela agency_task_templates + agency_task_template_items.',
+    access: 'Equipe da agência',
+    keywords: ['modelo', 'checklist', 'processo', 'onboarding'],
+  },
+  {
+    slug: 'playbooks',
+    route: '/admin/playbooks',
+    title: 'Playbooks e Procedimentos',
+    module: 'Equipe e Tarefas',
+    summary: 'Central de documentos internos da equipe, organizados em pastas, com busca e filtros por área/tipo/status.',
+    whenToUse: [
+      'Pra guardar e consultar procedimentos, scripts e padrões da agência.',
+      'Pra organizar os documentos em pastas por assunto.',
+    ],
+    steps: [
+      { title: 'Busque um documento', text: 'Filtra por título, descrição ou tag.', mark: { placeholder: 'Buscar por título, descrição ou tag...' } },
+      { title: 'Crie uma pasta', text: 'Organiza os documentos por assunto.', mark: { role: 'button', name: 'Nova pasta' } },
+      { title: 'Crie um documento', text: 'Escreve um novo procedimento, dentro de uma pasta ou solto.', mark: { role: 'button', name: 'Novo documento' } },
+      { title: 'Abra uma pasta', text: 'Clicar numa pasta leva pra /admin/playbooks/:id, com a lista de documentos só dela — é a mesma tela, só filtrada.' },
+    ],
+    tips: [
+      'Quem não tem permissão de criar só enxerga os botões de busca/filtro, sem "Nova pasta"/"Novo documento".',
+    ],
+    related: ['gestao-tarefas'],
+    dataSource: 'Tabelas playbook_folders e playbook_documents.',
+    access: 'Equipe da agência',
+    keywords: ['procedimento', 'documento interno', 'pasta', 'script'],
+  },
+]
